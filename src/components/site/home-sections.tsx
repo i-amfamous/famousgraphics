@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Sparkles } from "lucide-react";
 
 import { ImageFrame } from "./image-frame";
+import { TestimonialCarousel } from "./testimonial-carousel";
 import {
   generalInquiryLink,
   socialLinksOf,
@@ -235,20 +236,8 @@ export function TestimonialSection() {
   return (
     <section className="dean-section">
       <div className="container-shell">
-        <SectionTitle>Testimonial</SectionTitle>
-        <div className="dean-testimonial">
-          <p className="dean-quote">
-            “Best designer I&apos;ve worked with! Fast, professional, and the website looks
-            incredible. Highly recommend!”
-          </p>
-          <div className="dean-testimonial-meta">
-            <span className="dean-avatar">SM</span>
-            <div>
-              <p className="font-semibold">Sarah Mitchell</p>
-              <p className="text-sm opacity-70">Founder of Bloom Studio</p>
-            </div>
-          </div>
-        </div>
+        <SectionTitle>Testimonials</SectionTitle>
+        <TestimonialCarousel />
       </div>
     </section>
   );
