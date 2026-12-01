@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { MaskedReveal, Reveal } from "@/components/site/motion-primitives";
 import { PortfolioBrowser } from "@/components/site/portfolio-browser";
 import { ProjectDeck } from "@/components/ui/scroll-stacking-cards";
 import { getCategoriesWithCounts, getFeaturedProjects } from "@/lib/queries";
@@ -30,34 +31,60 @@ export default async function PortfolioPage({ searchParams }: Props) {
   ]);
   const deckProjects = featured.flatMap((project) => {
     const image = project.images[0]?.previewUrl || project.images[0]?.imageUrl;
-    return image ? [{
-      name: project.title,
-      summary: project.description || `${project.title} by FAMOUS GRAPHICS`,
-      url: `/portfolio/${project.slug}`,
-      display: project.category?.name || "View project",
-      image,
-      accent: "#151814",
-    }] : [];
+    return image
+      ? [
+          {
+            name: project.title,
+            summary: project.description || `${project.title} by FAMOUS GRAPHICS`,
+            url: `/portfolio/${project.slug}`,
+            display: project.category?.name || "View project",
+            image,
+            accent: "#e8881a",
+          },
+        ]
+      : [];
   });
+
   return (
-    <div className="container-shell py-16 md:py-24">
+    <div className="container-shell py-10 sm:py-16 md:py-20">
       <div className="mb-12 max-w-3xl">
-        <h1 className="heading-font text-4xl leading-tight font-bold text-white sm:text-5xl md:text-6xl">
-          Work that earns <span className="text-gold">attention.</span>
-        </h1>
-        <p className="mt-6 text-sm leading-relaxed text-muted md:text-base">
-          Browse our design catalog. Every project here was created with purpose,
-          precision and an eye for the details that make a brand memorable.
+        <p className="eyebrow mb-3 flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-accent" />
+          Design Archive
         </p>
+        <h1 className="studio-display text-[clamp(2.5rem,6vw,4.8rem)] text-ink uppercase">
+          <MaskedReveal>Work that earns</MaskedReveal>
+          <MaskedReveal delay={0.08}>
+            <span className="text-accent-deep">attention.</span>
+          </MaskedReveal>
+        </h1>
+        <Reveal delay={0.16}>
+          <p className="mt-6 text-sm leading-relaxed text-muted md:text-base">
+            Browse our design catalog. Every project here was created with purpose,
+            precision and an eye for the details that make a brand memorable.
+          </p>
+        </Reveal>
       </div>
+
       {deckProjects.length > 0 && (
-        <section className="mb-20 -mx-5 sm:-mx-8 lg:-mx-12">
-          <div className="container-shell pb-6">
-            <h2 className="heading-font mt-2 text-2xl font-semibold text-white sm:text-3xl">A closer look at our featured work</h2>
-          </div>
+        <section className="mb-20">
+          <Reveal>
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow mb-2">Spotlight</p>
+                <h2 className="heading-font text-2xl font-bold text-ink sm:text-3xl">
+                  A closer look at our featured work
+                </h2>
+              </div>
+              <span className="hidden text-xs font-medium text-muted sm:inline">
+                Scroll through the deck ↓
+              </span>
+            </div>
+          </Reveal>
           <ProjectDeck projects={deckProjects} />
         </section>
       )}
+
       <PortfolioBrowser
         categories={categories}
         initialCategory={initialCategory}

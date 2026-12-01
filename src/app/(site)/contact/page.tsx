@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clock3, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MessageCircle } from "lucide-react";
 
 import { InquiryForm } from "@/components/site/inquiry-form";
-import { getSettings, socialLinksOf, generalInquiryLink, whatsappLink } from "@/lib/settings";
+import { MaskedReveal, Reveal, StaggerGroup, StaggerItem } from "@/components/site/motion-primitives";
+import { generalInquiryLink, getSettings, socialLinksOf, whatsappLink } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -37,113 +38,147 @@ export default async function ContactPage({ searchParams }: Props) {
   ].filter((item) => item.href);
 
   return (
-    <div className="contact-page container-shell pb-16 pt-36 md:pb-24 md:pt-40">
-      <div className="mb-14 max-w-3xl">
-        <h1 className="heading-font text-4xl leading-tight font-bold text-white sm:text-5xl md:text-6xl">
-          Let&apos;s talk about <span className="text-gold">your next design.</span>
-        </h1>
-        <p className="mt-6 text-sm leading-relaxed text-muted md:text-base">
-          The fastest way to reach us is WhatsApp. Send a message and we&apos;ll get back
-          to you with next steps and a quote.
+    <div className="container-shell py-10 sm:py-16 md:py-20">
+      <div className="mb-12 max-w-3xl sm:mb-14">
+        <p className="eyebrow mb-3 flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-accent" />
+          Get In Touch
         </p>
+        <h1 className="studio-display text-[clamp(2.4rem,5.5vw,4.5rem)] text-ink uppercase">
+          <MaskedReveal>Let&apos;s talk about</MaskedReveal>
+          <MaskedReveal delay={0.08}>
+            <span className="text-accent-deep">your next design.</span>
+          </MaskedReveal>
+        </h1>
+        <Reveal delay={0.16}>
+          <p className="mt-6 text-sm leading-relaxed text-muted md:text-base">
+            The fastest way to reach us is WhatsApp. Send a message and we&apos;ll get back
+            to you with next steps and a quote.
+          </p>
+        </Reveal>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        <div className="space-y-5">
+      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+        <StaggerGroup className="space-y-4">
           {whatsapp && (
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-surface group flex items-start gap-5 p-7 transition-colors hover:border-gold-deep"
-            >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-gold-deep/30 bg-gold/5 text-gold">
-                <MessageCircle className="size-5" />
-              </span>
-              <span>
-                <span className="block font-display text-sm font-semibold text-white">WhatsApp Business</span>
-                <span className="mt-1.5 block text-sm text-muted">{settings.whatsappNumber}</span>
-                <span className="mt-3 block text-xs text-gold">Start a chat →</span>
-              </span>
-            </a>
+            <StaggerItem>
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-surface group flex items-start gap-5 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink sm:p-7"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent-deep">
+                  <MessageCircle className="size-5" />
+                </span>
+                <span className="flex-1">
+                  <span className="block font-display text-sm font-bold text-ink">
+                    WhatsApp Business
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {settings.whatsappNumber}
+                  </span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent-deep">
+                    Start a chat <ArrowUpRight className="size-3.5" />
+                  </span>
+                </span>
+              </a>
+            </StaggerItem>
           )}
 
           {settings.email && (
-            <a
-              href={`mailto:${settings.email}`}
-              className="card-surface flex items-start gap-5 p-7 transition-colors hover:border-gold-deep"
-            >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-gold-deep/30 bg-gold/5 text-gold">
-                <Mail className="size-5" />
-              </span>
-              <span>
-                <span className="block font-display text-sm font-semibold text-white">Email</span>
-                <span className="mt-1.5 block text-sm break-all text-muted">{settings.email}</span>
-              </span>
-            </a>
+            <StaggerItem>
+              <a
+                href={`mailto:${settings.email}`}
+                className="card-surface group flex items-start gap-5 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink sm:p-7"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-sand text-ink">
+                  <Mail className="size-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-sm font-bold text-ink">Email</span>
+                  <span className="mt-1 block text-sm break-all text-muted">
+                    {settings.email}
+                  </span>
+                </span>
+              </a>
+            </StaggerItem>
           )}
 
-          {timelineLink ? (
-            <a
-              href={timelineLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-surface flex items-start gap-5 p-7 transition-colors hover:border-gold-deep"
-            >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-gold-deep/30 bg-gold/5 text-gold">
-                <Clock3 className="size-5" />
-              </span>
-              <span>
-                <span className="block font-display text-sm font-semibold text-white">Response time</span>
-                <span className="mt-1.5 block text-sm leading-relaxed text-muted">
-                  Usually within a few hours during working days.
+          <StaggerItem>
+            {timelineLink ? (
+              <a
+                href={timelineLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-surface group flex items-start gap-5 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink sm:p-7"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-sand text-accent-deep">
+                  <Clock3 className="size-5" />
                 </span>
-                <span className="mt-3 block text-xs text-gold">Ask about timing →</span>
-              </span>
-            </a>
-          ) : (
-            <div className="card-surface flex items-start gap-5 p-7">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-gold-deep/30 bg-gold/5 text-gold">
-                <Clock3 className="size-5" />
-              </span>
-              <span>
-                <span className="block font-display text-sm font-semibold text-white">Response time</span>
-                <span className="mt-1.5 block text-sm leading-relaxed text-muted">
-                  Usually within a few hours during working days.
+                <span className="flex-1">
+                  <span className="block font-display text-sm font-bold text-ink">
+                    Response time
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">
+                    Usually within a few hours during working days.
+                  </span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent-deep">
+                    Ask about timing <ArrowUpRight className="size-3.5" />
+                  </span>
                 </span>
-              </span>
-            </div>
-          )}
+              </a>
+            ) : (
+              <div className="card-surface flex items-start gap-5 p-6 sm:p-7">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-sand text-accent-deep">
+                  <Clock3 className="size-5" />
+                </span>
+                <span>
+                  <span className="block font-display text-sm font-bold text-ink">
+                    Response time
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">
+                    Usually within a few hours during working days.
+                  </span>
+                </span>
+              </div>
+            )}
+          </StaggerItem>
 
           {socialList.length > 0 && (
-            <div className="card-surface p-7">
-              <p className="font-display text-sm font-semibold text-white">Follow the work</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                {socialList.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full border border-line px-4 py-2 text-xs text-muted transition-colors hover:border-gold hover:text-gold"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+            <StaggerItem>
+              <div className="card-surface p-6 sm:p-7">
+                <p className="font-display text-sm font-bold text-ink">Follow the work</p>
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  {socialList.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-sand"
+                    >
+                      {item.label}
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            </StaggerItem>
           )}
-        </div>
+        </StaggerGroup>
 
-        <InquiryForm whatsappNumber={settings.whatsappNumber} initialService={initialService} />
+        <Reveal delay={0.12}>
+          <InquiryForm whatsappNumber={settings.whatsappNumber} initialService={initialService} />
+        </Reveal>
       </div>
 
       <p className="mt-12 text-xs text-muted">
         Before starting a project, please read our{" "}
-        <Link href="/terms" className="text-gold hover:underline">
+        <Link href="/terms" className="font-semibold text-ink underline decoration-accent underline-offset-4 hover:text-accent-deep">
           terms &amp; conditions
         </Link>{" "}
-        - including our 60% upfront payment policy and no-refund terms once work begins or is delivered.
+        — including our 60% upfront payment policy and no-refund terms once work begins or is delivered.
       </p>
     </div>
   );

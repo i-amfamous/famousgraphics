@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Sparkles } from "lucide-react";
 
+import { FaqAccordion, type FaqItem } from "./faq-accordion";
 import { ImageFrame } from "./image-frame";
+import { CountUp, Reveal, StaggerGroup, StaggerItem } from "./motion-primitives";
+import { SectionHeading } from "./section-heading";
 import { TestimonialCarousel } from "./testimonial-carousel";
 import {
   generalInquiryLink,
@@ -10,48 +13,56 @@ import {
   type SiteSettingsExt,
 } from "@/lib/settings";
 import type { CategoryCardData, ProjectCardData } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-function SectionTitle({
-  children,
-  action,
+function PortfolioTile({
+  project,
+  featuredLayout = false,
 }: {
-  children: React.ReactNode;
-  action?: { href: string; label: string };
+  project: ProjectCardData;
+  featuredLayout?: boolean;
 }) {
-  return (
-    <div className="dean-section-head">
-      <h2 className="dean-display dean-section-title">{children}</h2>
-      {action && (
-        <Link href={action.href} className="dean-btn dean-btn-light">
-          {action.label}
-          <ArrowUpRight className="size-4" />
-        </Link>
-      )}
-    </div>
-  );
-}
-
-function PortfolioTile({ project }: { project: ProjectCardData }) {
   const image = project.images[0];
   return (
-    <Link href={`/portfolio/${project.slug}`} className="dean-project group">
+    <Link
+      href={`/portfolio/${project.slug}`}
+      className={cn(
+        "group relative block overflow-hidden rounded-3xl border border-line bg-sand shadow-[0_14px_38px_-22px_rgba(20,22,18,0.2)] transition-shadow duration-300 hover:shadow-[0_22px_52px_-20px_rgba(20,22,18,0.28)]",
+        featuredLayout ? "aspect-[16/11]" : "aspect-[4/4.6]",
+      )}
+    >
       {image ? (
         <ImageFrame
           src={image.thumbnailUrl || image.previewUrl || image.imageUrl}
           alt={project.title}
           blurDataUrl={image.blurDataUrl ?? undefined}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes={
+            featuredLayout
+              ? "(max-width: 768px) 100vw, 50vw"
+              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          }
           className="absolute inset-0 size-full"
-          imageClassName="transition-transform duration-700 group-hover:scale-105"
+          imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
         />
       ) : (
-        <span className="absolute inset-0 grid place-items-center bg-[#f2f2f2] text-sm text-muted">
+        <span className="absolute inset-0 grid place-items-center bg-sand text-sm text-muted">
           Image coming soon
         </span>
       )}
-      <span className="dean-project-info">
-        <span>{project.category?.name ?? "Design project"}</span>
-        <h3>{project.title}</h3>
+
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+
+      <span className="absolute top-4 right-4 grid size-10 translate-y-1.5 place-items-center rounded-full bg-card/90 text-ink opacity-0 shadow-sm backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:bg-accent group-hover:text-white group-hover:opacity-100">
+        <ArrowUpRight className="size-4" />
+      </span>
+
+      <span className="absolute inset-x-0 bottom-0 z-10 p-5 text-card sm:p-6">
+        <span className="inline-block rounded-full bg-card/16 px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.14em] uppercase backdrop-blur-md">
+          {project.category?.name ?? "Design project"}
+        </span>
+        <h3 className="heading-font mt-2.5 text-lg font-bold tracking-tight sm:text-2xl">
+          {project.title}
+        </h3>
       </span>
     </Link>
   );
@@ -59,17 +70,43 @@ function PortfolioTile({ project }: { project: ProjectCardData }) {
 
 export function ProjectsSection({ projects }: { projects: ProjectCardData[] }) {
   if (!projects.length) return null;
+
+  const visible = projects.slice(0, 5);
+  const useAsymmetric = visible.length >= 5;
+
   return (
-    <section className="dean-section">
+    <section className="section-pad">
       <div className="container-shell">
-        <SectionTitle action={{ href: "/portfolio", label: "View all projects" }}>
-          Projects
-        </SectionTitle>
-        <div className="dean-projects-grid">
-          {projects.slice(0, 4).map((project) => (
-            <PortfolioTile key={project.id} project={project} />
-          ))}
-        </div>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Selected Work"
+            title="Projects"
+            description="Curated branding, campaign graphics, and editorial print crafted with sharp intent."
+            href="/portfolio"
+            linkLabel="View all projects"
+          />
+        </Reveal>
+
+        {useAsymmetric ? (
+          <StaggerGroup className="grid gap-5 md:grid-cols-6">
+            {visible.map((project, index) => (
+              <StaggerItem
+                key={project.id}
+                className={index < 2 ? "md:col-span-3" : "md:col-span-2"}
+              >
+                <PortfolioTile project={project} featuredLayout={index < 2} />
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        ) : (
+          <StaggerGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {visible.map((project) => (
+              <StaggerItem key={project.id}>
+                <PortfolioTile project={project} />
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        )}
       </div>
     </section>
   );
@@ -84,48 +121,84 @@ export function IntroSection({
   projects: ProjectCardData[];
   categories: CategoryCardData[];
 }) {
-  const stats = [
-    { number: `${projects.length || 0}+`, label: "Projects completed" },
-    { number: `${categories.length || 0}+`, label: "Design categories" },
-    { number: "100%", label: "Custom-designed" },
-  ];
-
   return (
-    <section id="studio-work" className="dean-section dean-section-muted">
+    <section id="studio-work" className="section-pad border-y border-line bg-sand/70">
       <div className="container-shell">
-        <SectionTitle action={{ href: "/about", label: "More about us" }}>
-          About us
-        </SectionTitle>
-        <div className="dean-split">
-          <div>
-            <p className="dean-lead">Let me introduce myself</p>
-            <p className="dean-body mt-5 max-w-xl">{settings.brandDescription}</p>
-            <Link href="/about" className="dean-btn dean-btn-outline mt-8">
-              Our story
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <div>
-            <div className="dean-stat-grid">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="dean-stat-number">{stat.number}</p>
-                  <p className="dean-stat-label">{stat.label}</p>
-                </div>
-              ))}
+        <Reveal>
+          <SectionHeading
+            eyebrow="The Studio"
+            title="About us"
+            href="/about"
+            linkLabel="More about us"
+          />
+        </Reveal>
+
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <Reveal delay={0.08}>
+            <div>
+              <p className="heading-font text-2xl leading-snug font-bold text-ink sm:text-3xl">
+                Design built to be remembered, not scrolled past.
+              </p>
+              <p className="mt-5 max-w-xl text-base leading-[1.8] text-muted">
+                {settings.brandDescription}
+              </p>
+              <Link href="/about" className="btn-primary mt-8">
+                Our story
+                <ArrowRight className="size-4" />
+              </Link>
             </div>
-            <div className="dean-stack">
-              <p className="dean-stack-title">My stack</p>
-              <div className="dean-stack-list">
-                {categories.slice(0, 8).map((category) => (
-                  <Link key={category.id} href={`/categories/${category.slug}`} className="dean-stack-item">
-                    {category.name}
-                    <span>{category.projectCount}</span>
-                  </Link>
-                ))}
+          </Reveal>
+
+          <Reveal delay={0.14}>
+            <div>
+              <div className="grid grid-cols-3 gap-4 border-t border-line pt-7">
+                <div>
+                  <p className="studio-display text-3xl text-ink sm:text-5xl">
+                    <CountUp target={projects.length || 0} suffix="+" />
+                  </p>
+                  <p className="mt-2 text-xs font-medium text-muted sm:text-sm">
+                    Projects completed
+                  </p>
+                </div>
+                <div>
+                  <p className="studio-display text-3xl text-ink sm:text-5xl">
+                    <CountUp target={categories.length || 0} suffix="+" />
+                  </p>
+                  <p className="mt-2 text-xs font-medium text-muted sm:text-sm">
+                    Design disciplines
+                  </p>
+                </div>
+                <div>
+                  <p className="studio-display text-3xl text-accent-deep sm:text-5xl">
+                    <CountUp target={100} suffix="%" />
+                  </p>
+                  <p className="mt-2 text-xs font-medium text-muted sm:text-sm">
+                    Custom-crafted
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-10">
+                <p className="eyebrow mb-4">Core Disciplines</p>
+                <div className="grid gap-x-8 sm:grid-cols-2">
+                  {categories.slice(0, 8).map((category) => (
+                    <Link
+                      key={category.id}
+                      href={`/categories/${category.slug}`}
+                      className="group flex items-center justify-between border-b border-line py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                    >
+                      <span className="transition-transform duration-200 group-hover:translate-x-1">
+                        {category.name}
+                      </span>
+                      <span className="rounded-full bg-card px-2.5 py-0.5 text-xs font-medium text-muted transition-colors group-hover:bg-ink group-hover:text-card">
+                        {category.projectCount}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -136,25 +209,29 @@ const services = [
   {
     slug: "brand-identity",
     title: "Brand Identity",
-    text: "Distinctive visual systems that make businesses memorable.",
+    text: "Distinctive logo systems, typography, and brand guidelines that make businesses unmistakable.",
+    tags: ["Logos", "Color Systems", "Brand Kits"],
     number: "01",
   },
   {
     slug: "marketing-design",
-    title: "Marketing Design",
-    text: "Flyers, posters and banners built to stop the scroll.",
+    title: "Marketing & Print",
+    text: "High-impact flyers, posters, banners, and stationery engineered to command attention.",
+    tags: ["Posters", "Flyers", "Print Collateral"],
     number: "02",
   },
   {
     slug: "social-content",
-    title: "Social Content",
-    text: "Scroll-stopping posts and campaigns for every platform.",
+    title: "Social Campaigns",
+    text: "Scroll-stopping social posts, carousels, and launch visuals tailored for every platform.",
+    tags: ["Carousels", "Campaign Kits", "Ad Creatives"],
     number: "03",
   },
   {
     slug: "digital-assets",
     title: "Digital Assets",
-    text: "Thumbnails, covers and web graphics with real impact.",
+    text: "YouTube thumbnails, cover art, and crisp digital graphics built for high click-through.",
+    tags: ["Thumbnails", "Cover Art", "Web Graphics"],
     number: "04",
   },
 ];
@@ -162,33 +239,70 @@ const services = [
 export function ServicesSection({ settings }: { settings: SiteSettingsExt }) {
   const whatsapp = generalInquiryLink(settings);
   return (
-    <section className="dean-section">
+    <section className="section-pad">
       <div className="container-shell">
-        <SectionTitle action={{ href: "/contact", label: "Get a quote" }}>
-          Services
-        </SectionTitle>
-        <p className="dean-section-sub">what i offer</p>
-        <div className="dean-service-list">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Capabilities"
+            title="Services"
+            description="Focused design disciplines tailored to elevate how your audience sees your brand."
+            href="/contact"
+            linkLabel="Request a quote"
+          />
+        </Reveal>
+
+        <StaggerGroup className="divide-y divide-line border-y border-line">
           {services.map((service) => (
-            <Link
-              key={service.slug}
-              href={`/contact?service=${encodeURIComponent(service.slug)}`}
-              className="dean-service-row group"
-            >
-              <span className="dean-service-num">{service.number}</span>
-              <h3 className="dean-service-title">{service.title}</h3>
-              <p className="dean-service-text">{service.text}</p>
-              <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />
-            </Link>
+            <StaggerItem key={service.slug}>
+              <Link
+                href={`/contact?service=${encodeURIComponent(service.slug)}`}
+                className="group grid items-center gap-4 py-7 transition-all duration-300 hover:bg-sand/55 hover:px-4 sm:grid-cols-[3.5rem_1.1fr_1.4fr_auto] sm:gap-6 sm:rounded-2xl sm:py-8"
+              >
+                <span className="font-display text-xs font-bold tracking-[0.2em] text-accent-deep">
+                  {service.number}
+                </span>
+                <div>
+                  <h3 className="heading-font text-xl font-bold text-ink uppercase sm:text-2xl">
+                    {service.title}
+                  </h3>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {service.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-line bg-card px-2.5 py-0.5 text-[0.68rem] font-medium text-muted"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-sm leading-relaxed text-muted">{service.text}</p>
+                <span className="grid size-11 place-items-center justify-self-start rounded-full border border-line bg-card text-ink transition-all duration-300 group-hover:rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-card sm:justify-self-end">
+                  <ArrowUpRight className="size-4" />
+                </span>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
+
         {whatsapp && (
-          <div className="mt-10">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="dean-btn">
-              <MessageCircle className="size-4" />
-              Discuss your project
-            </a>
-          </div>
+          <Reveal delay={0.12}>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <MessageCircle className="size-4 text-accent" />
+                Discuss your project
+              </a>
+              <Link href="/portfolio" className="btn-outline">
+                See examples
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </Reveal>
         )}
       </div>
     </section>
@@ -198,35 +312,55 @@ export function ServicesSection({ settings }: { settings: SiteSettingsExt }) {
 const steps = [
   {
     number: "01",
-    title: "Let's Talk",
-    text: "We start with a conversation about your project, goals and vision to understand exactly what you need.",
+    title: "Discovery & Brief",
+    text: "We start with a focused conversation about your brand, audience, dimensions, and goals so every visual decision has a clear target.",
   },
   {
     number: "02",
-    title: "Create & Refine",
-    text: "I design concepts and share them with you. We collaborate, refine and iterate until everything feels perfect.",
+    title: "Concept & Craft",
+    text: "I explore bold directions, refine typography and hierarchy, and share previews for collaborative feedback until the layout sings.",
   },
   {
     number: "03",
-    title: "Deliver & Launch",
-    text: "I hand over final files, guide you through everything and stay available for any questions or support.",
+    title: "Refine & Deliver",
+    text: "Final high-resolution print and web-ready files are packaged cleanly and handed over, with ongoing support whenever you expand.",
   },
 ];
 
 export function ProcessSection() {
   return (
-    <section className="dean-section dean-section-muted">
+    <section className="section-pad border-y border-line bg-sand/70">
       <div className="container-shell">
-        <SectionTitle>Process</SectionTitle>
-        <div className="dean-steps">
+        <Reveal>
+          <SectionHeading
+            eyebrow="How It Works"
+            title="Process"
+            description="A transparent, collaborative workflow built to move from initial brief to launch-ready visuals without friction."
+          />
+        </Reveal>
+
+        <StaggerGroup className="grid gap-5 lg:grid-cols-3">
           {steps.map((step) => (
-            <div key={step.number} className="dean-step">
-              <span className="dean-step-num">{step.number}</span>
-              <h3 className="dean-step-title">{step.title}</h3>
-              <p className="dean-body">{step.text}</p>
-            </div>
+            <StaggerItem key={step.number}>
+              <div className="card-surface flex h-full flex-col justify-between p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="studio-display text-4xl text-accent sm:text-5xl">
+                      {step.number}
+                    </span>
+                    <span className="h-px flex-1 mx-4 bg-line" />
+                  </div>
+                  <h3 className="heading-font mt-6 text-xl font-bold text-ink uppercase sm:text-2xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                    {step.text}
+                  </p>
+                </div>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );
@@ -234,16 +368,20 @@ export function ProcessSection() {
 
 export function TestimonialSection() {
   return (
-    <section className="dean-section">
+    <section className="section-pad">
       <div className="container-shell">
-        <SectionTitle>Testimonials</SectionTitle>
-        <TestimonialCarousel />
+        <Reveal>
+          <SectionHeading eyebrow="Client Words" title="Testimonials" />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <TestimonialCarousel />
+        </Reveal>
       </div>
     </section>
   );
 }
 
-const faqs = [
+const faqs: FaqItem[] = [
   {
     question: "How long does a typical project take?",
     answer:
@@ -268,20 +406,18 @@ const faqs = [
 
 export function FaqSection() {
   return (
-    <section className="dean-section dean-section-muted">
+    <section className="section-pad border-y border-line bg-sand/70">
       <div className="container-shell">
-        <SectionTitle>FAQ</SectionTitle>
-        <div className="dean-faq">
-          {faqs.map((faq) => (
-            <details key={faq.question}>
-              <summary>
-                {faq.question}
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Common Questions"
+            title="FAQ"
+            description="Everything you need to know about timelines, revisions, and studio policies."
+          />
+        </Reveal>
+        <Reveal delay={0.08}>
+          <FaqAccordion items={faqs} />
+        </Reveal>
       </div>
     </section>
   );
@@ -303,75 +439,139 @@ export function ContactCTA({ settings }: { settings: SiteSettingsExt }) {
   ].filter((item) => item.href);
 
   return (
-    <section id="contact" className="dean-section">
+    <section id="contact" className="section-pad">
       <div className="container-shell">
-        <SectionTitle>Contact me</SectionTitle>
-        <h3 className="dean-contact-title">Let&apos;s Work Together</h3>
-        <p className="dean-section-sub max-w-2xl">
-          Have a project in mind? I&apos;d love to hear about it. Drop me a message and I&apos;ll
-          get back to you within 24 hours.
-        </p>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Start a Conversation"
+            title="Let's Work Together"
+            description="Have a project in mind? Drop a message and get a tailored quote and timeline within 24 hours."
+          />
+        </Reveal>
 
-        <div className="dean-contact-grid">
-          <div className="dean-contact-cards">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
+          <StaggerGroup className="grid gap-4">
             {whatsapp && (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="dean-contact-card">
-                <MessageCircle className="size-5" />
-                <span>
-                  <b>WhatsApp</b>
-                  <small>{settings.whatsappNumber}</small>
-                </span>
-              </a>
-            )}
-            {settings.email && (
-              <a href={`mailto:${settings.email}`} className="dean-contact-card">
-                <Mail className="size-5" />
-                <span>
-                  <b>Email</b>
-                  <small>{settings.email}</small>
-                </span>
-              </a>
-            )}
-            {timingLink && (
-              <a href={timingLink} target="_blank" rel="noopener noreferrer" className="dean-contact-card">
-                <Sparkles className="size-5" />
-                <span>
-                  <b>Response time</b>
-                  <small>Usually within a few hours</small>
-                </span>
-              </a>
-            )}
-          </div>
-
-          <div className="dean-contact-panel">
-            <p className="dean-stack-title">Socials</p>
-            <div className="dean-socials">
-              {socialList.map((social) => (
+              <StaggerItem>
                 <a
-                  key={social.label}
-                  href={social.href}
+                  href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="dean-social"
+                  className="card-surface group flex items-center justify-between gap-4 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink sm:p-6"
                 >
-                  {social.label}
-                  <ArrowUpRight className="size-4" />
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent-deep">
+                      <MessageCircle className="size-5" />
+                    </span>
+                    <div>
+                      <b className="block font-display text-sm font-bold text-ink">WhatsApp</b>
+                      <small className="mt-0.5 block text-xs text-muted">
+                        {settings.whatsappNumber}
+                      </small>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
                 </a>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {whatsapp && (
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="dean-btn">
-                  <MessageCircle className="size-4" />
-                  i Want to Chat
+              </StaggerItem>
+            )}
+
+            {settings.email && (
+              <StaggerItem>
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="card-surface group flex items-center justify-between gap-4 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink sm:p-6"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sand text-ink">
+                      <Mail className="size-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <b className="block font-display text-sm font-bold text-ink">Email</b>
+                      <small className="mt-0.5 block truncate text-xs text-muted">
+                        {settings.email}
+                      </small>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
                 </a>
-              )}
-              <Link href="/contact" className="dean-btn dean-btn-outline">
-                Contact details
-                <ArrowRight className="size-4" />
-              </Link>
+              </StaggerItem>
+            )}
+
+            {timingLink && (
+              <StaggerItem>
+                <a
+                  href={timingLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-surface group flex items-center justify-between gap-4 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink sm:p-6"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sand text-ink">
+                      <Sparkles className="size-5 text-accent-deep" />
+                    </span>
+                    <div>
+                      <b className="block font-display text-sm font-bold text-ink">
+                        Response time
+                      </b>
+                      <small className="mt-0.5 block text-xs text-muted">
+                        Usually within a few hours
+                      </small>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+                </a>
+              </StaggerItem>
+            )}
+          </StaggerGroup>
+
+          <Reveal delay={0.1}>
+            <div className="card-surface flex h-full flex-col justify-between p-7 sm:p-9">
+              <div>
+                <p className="eyebrow">Connect &amp; Follow</p>
+                <h3 className="heading-font mt-3 text-2xl font-bold text-ink">
+                  Ready to craft something standout?
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  Send your brief directly via WhatsApp or use our structured project inquiry form.
+                </p>
+
+                {socialList.length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {socialList.map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-sand"
+                      >
+                        {social.label}
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                {whatsapp && (
+                  <a
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                  >
+                    <MessageCircle className="size-4 text-accent" />
+                    Let&apos;s Chat
+                  </a>
+                )}
+                <Link href="/contact" className="btn-outline">
+                  Project brief form
+                  <ArrowRight className="size-4" />
+                </Link>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

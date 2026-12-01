@@ -41,9 +41,10 @@ export function FeaturedCarousel({
   if (!count) return null;
 
   return (
-    <section className="section-pad border-b border-line/60 bg-surface/60">
+    <section className="section-pad border-b border-line bg-surface">
       <div className="container-shell">
         <SectionHeading
+          eyebrow="Selected"
           title="Featured Designs"
           description="A closer look at the work we are most proud of, selected by the studio."
           href="/portfolio"
@@ -55,7 +56,7 @@ export function FeaturedCarousel({
           aria-roledescription="carousel"
           aria-label="Featured designs"
           tabIndex={0}
-          className="card-surface relative overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          className="card-surface relative overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-accent"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           onKeyDown={(event) => {
@@ -94,7 +95,7 @@ export function FeaturedCarousel({
                   aria-hidden={!active}
                   className={`grid w-full shrink-0 lg:grid-cols-[1.15fr_0.85fr] ${active ? "" : "pointer-events-none"}`}
                 >
-                  <div className="relative aspect-4/3 overflow-hidden bg-[#101010] lg:aspect-auto lg:min-h-[30rem]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-sand lg:aspect-auto lg:min-h-[30rem]">
                     {image && (
                       <ImageFrame
                         src={image.previewUrl || image.imageUrl}
@@ -104,23 +105,23 @@ export function FeaturedCarousel({
                         className="size-full"
                       />
                     )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent lg:bg-gradient-to-r" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 to-transparent lg:bg-gradient-to-r" />
                   </div>
 
                   <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
                     <div className="mb-6 flex items-center gap-3">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                      <span className="text-xs font-semibold tracking-wider text-accent-deep uppercase">
                         {project.category?.name ?? "Design"}
                       </span>
-                      <span className="h-px w-10 bg-gold-deep/60" />
-                      <span className="font-display text-xs text-muted/60" aria-live="polite">
+                      <span className="h-px w-10 bg-line" />
+                      <span className="font-display text-xs text-muted" aria-live="polite">
                         {String(slideIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                       </span>
                     </div>
-                    <h3 className="heading-font text-3xl leading-tight font-bold text-white sm:text-4xl">
+                    <h3 className="heading-font text-3xl leading-tight font-bold text-ink sm:text-4xl">
                       {project.title}
                     </h3>
-                    <p className="mt-5 text-sm leading-[1.85] text-muted line-clamp-4">
+                    <p className="mt-5 line-clamp-4 text-sm leading-[1.85] text-muted">
                       {project.description || "A closer look at our creative process and attention to detail."}
                     </p>
                     {tags.length > 0 && (
@@ -129,7 +130,7 @@ export function FeaturedCarousel({
                           <Link
                             key={tag}
                             href={`/portfolio?tag=${encodeURIComponent(tag)}`}
-                            className="rounded-full border border-line px-3 py-1 text-[0.7rem] text-muted transition-colors hover:border-gold-deep hover:text-gold"
+                            className="rounded-full border border-line px-3 py-1 text-[0.7rem] text-muted transition-colors hover:border-ink hover:text-ink"
                           >
                             {tag}
                           </Link>
@@ -138,13 +139,13 @@ export function FeaturedCarousel({
                     )}
 
                     <div className="mt-9 flex flex-wrap gap-3">
-                      <Link href={`/portfolio/${project.slug}`} className="gold-button">
+                      <Link href={`/portfolio/${project.slug}`} className="btn-primary">
                         View Project
                         <ArrowRight className="size-4" />
                       </Link>
                       {whatsapp && (
-                        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="ghost-button">
-                          <MessageCircle className="size-4" />
+                        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                          <MessageCircle className="size-4 text-accent" />
                           Request Similar
                         </a>
                       )}
@@ -155,7 +156,7 @@ export function FeaturedCarousel({
                         type="button"
                         onClick={() => go(-1)}
                         aria-label="Previous design"
-                        className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-gold hover:text-gold"
+                        className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:text-ink"
                       >
                         <ArrowLeft className="size-4" />
                       </button>
@@ -163,7 +164,7 @@ export function FeaturedCarousel({
                         type="button"
                         onClick={() => go(1)}
                         aria-label="Next design"
-                        className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-gold hover:text-gold"
+                        className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:text-ink"
                       >
                         <ArrowRight className="size-4" />
                       </button>
@@ -171,7 +172,7 @@ export function FeaturedCarousel({
                         type="button"
                         onClick={() => setManualPaused((value) => !value)}
                         aria-label={manualPaused ? "Play slideshow" : "Pause slideshow"}
-                        className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-gold hover:text-gold"
+                        className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:text-ink"
                       >
                         {manualPaused ? <Play className="size-4" /> : <Pause className="size-4" />}
                       </button>
@@ -184,13 +185,12 @@ export function FeaturedCarousel({
                             aria-current={dotIndex === index}
                             onClick={() => setIndex(dotIndex)}
                             className={`h-1.5 rounded-full transition-all ${
-                              dotIndex === index ? "w-8 bg-gold" : "w-3 bg-line hover:bg-muted"
+                              dotIndex === index ? "w-8 bg-accent" : "w-3 bg-line hover:bg-muted"
                             }`}
                           />
                         ))}
                       </div>
                     </div>
-                    <p className="mt-4 text-[0.68rem] text-muted/50">Use the arrows, swipe, or press ← → to explore.</p>
                   </div>
                 </article>
               );

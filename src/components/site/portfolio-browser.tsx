@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { LoaderCircle, Search, SlidersHorizontal, X } from "lucide-react";
 
+import { STUDIO_EASE } from "./motion-primitives";
 import { ProjectCard } from "./project-card";
 import type { CategoryCardData, ProjectCardData } from "@/lib/types";
 
@@ -126,7 +128,7 @@ export function PortfolioBrowser({
           </label>
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
-              <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted" />
+              <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-3.5 size-3.5 -translate-y-1/2 text-muted" />
               <select
                 aria-label="Filter by category"
                 className="field appearance-none pl-9 pr-8"
@@ -154,7 +156,7 @@ export function PortfolioBrowser({
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-gold"
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-sand"
               >
                 <X className="size-3.5" />
                 Clear
@@ -168,8 +170,10 @@ export function PortfolioBrowser({
             <button
               type="button"
               onClick={() => setTag("")}
-              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
-                !tag ? "border-gold bg-gold/10 text-gold" : "border-line text-muted hover:border-gold-deep"
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-all duration-200 ${
+                !tag
+                  ? "border-ink bg-ink text-card"
+                  : "border-line bg-surface text-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
               All tags
@@ -179,8 +183,10 @@ export function PortfolioBrowser({
                 key={item}
                 type="button"
                 onClick={() => setTag(tag === item ? "" : item)}
-                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
-                  tag === item ? "border-gold bg-gold/10 text-gold" : "border-line text-muted hover:border-gold-deep"
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-all duration-200 ${
+                  tag === item
+                    ? "border-accent bg-accent text-white"
+                    : "border-line bg-surface text-muted hover:border-ink/40 hover:text-ink"
                 }`}
               >
                 {item}
@@ -190,7 +196,7 @@ export function PortfolioBrowser({
         )}
       </div>
 
-      <div className="mb-6 flex items-center justify-between text-xs text-muted">
+      <div className="mb-6 flex items-center justify-between text-xs font-medium text-muted">
         <p>
           {loading ? "Loading designs..." : `${total} ${total === 1 ? "design" : "designs"} found`}
         </p>
@@ -205,10 +211,10 @@ export function PortfolioBrowser({
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, index) => (
             <div key={index} className="card-surface animate-pulse overflow-hidden">
-              <div className="aspect-4/3 bg-ink/5" />
+              <div className="aspect-[4/3] bg-sand" />
               <div className="space-y-3 p-5">
-                <div className="h-3 w-20 rounded bg-ink/5" />
-                <div className="h-5 w-3/4 rounded bg-ink/5" />
+                <div className="h-3 w-20 rounded bg-sand" />
+                <div className="h-5 w-3/4 rounded bg-sand" />
               </div>
             </div>
           ))}
@@ -217,7 +223,18 @@ export function PortfolioBrowser({
         <>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.45,
+                  delay: Math.min(index % PAGE_SIZE, 8) * 0.045,
+                  ease: STUDIO_EASE,
+                }}
+              >
+                <ProjectCard project={project} index={index} />
+              </motion.div>
             ))}
           </div>
           {hasMore && (
@@ -226,7 +243,7 @@ export function PortfolioBrowser({
                 type="button"
                 disabled={loadingMore}
                 onClick={() => load(items.length, true)}
-                className="ghost-button min-w-44 disabled:opacity-50"
+                className="btn-outline min-w-44 disabled:opacity-50"
               >
                 {loadingMore ? <LoaderCircle className="size-4 animate-spin" /> : null}
                 {loadingMore ? "Loading..." : "Load more designs"}
@@ -237,15 +254,15 @@ export function PortfolioBrowser({
       ) : (
         !error && (
           <div className="card-surface flex flex-col items-center px-6 py-20 text-center">
-            <div className="mb-5 flex size-14 items-center justify-center rounded-full border border-line bg-surface">
-              <Search className="size-6 text-gold/70" />
+            <div className="mb-5 flex size-14 items-center justify-center rounded-full border border-line bg-sand">
+              <Search className="size-6 text-accent-deep" />
             </div>
-            <h3 className="heading-font text-xl font-semibold text-white">No designs found</h3>
+            <h3 className="heading-font text-xl font-bold text-ink">No designs found</h3>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
               Try a different search term, category or tag, or clear the filters to see everything.
             </p>
             {hasFilters && (
-              <button type="button" onClick={reset} className="gold-button mt-7">
+              <button type="button" onClick={reset} className="btn-primary mt-7">
                 Clear all filters
               </button>
             )}

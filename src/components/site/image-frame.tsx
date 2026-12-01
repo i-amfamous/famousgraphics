@@ -22,7 +22,7 @@ export function ImageFrame({
   priority = false,
 }: ImageFrameProps) {
   return (
-    <span className={cn("relative block overflow-hidden bg-[#141414]", className)}>
+    <span className={cn("relative block overflow-hidden bg-sand", className)}>
       <Image
         src={src}
         alt={alt}

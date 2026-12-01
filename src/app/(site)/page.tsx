@@ -9,7 +9,7 @@ import {
 } from "@/components/site/home-sections";
 import { Hero } from "@/components/site/hero";
 import { getCategoriesWithCounts, getFeaturedProjects, getLatestProjects } from "@/lib/queries";
-import { getSettings } from "@/lib/settings";
+import { generalInquiryLink, getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -23,10 +23,17 @@ export default async function HomePage() {
 
   const heroProjects = (featured.length ? featured : latest).slice(0, 3);
   const projects = featured.length >= 4 ? featured : latest;
+  const whatsappHref = generalInquiryLink(settings);
 
   return (
     <>
-      <Hero settings={settings} projects={heroProjects} />
+      <Hero
+        brandName={settings.brandName}
+        heroTitle={settings.heroTitle}
+        heroDescription={settings.heroDescription}
+        whatsappHref={whatsappHref}
+        projects={heroProjects}
+      />
       <ProjectsSection projects={projects} />
       <IntroSection settings={settings} projects={latest} categories={categories} />
       <ServicesSection settings={settings} />
