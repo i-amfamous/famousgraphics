@@ -87,10 +87,6 @@ export default async function TermsPage() {
       </Link>
 
       <div className="max-w-3xl">
-        <p className="eyebrow mb-3 flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent" />
-          The Details
-        </p>
         <h1 className="studio-display text-[clamp(2.4rem,5.5vw,4.5rem)] text-ink uppercase">
           <MaskedReveal>Terms &amp;</MaskedReveal>
           <MaskedReveal delay={0.08}>

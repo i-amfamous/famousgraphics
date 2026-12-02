@@ -17,7 +17,6 @@ export default async function AdminDashboardPage() {
   return (
     <>
       <AdminHeader
-        eyebrow="Overview"
         title="Dashboard"
         description="Track your portfolio and jump straight into your next update."
         actions={

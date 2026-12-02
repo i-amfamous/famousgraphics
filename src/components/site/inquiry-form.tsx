@@ -49,7 +49,6 @@ export function InquiryForm({
       className="card-surface space-y-6 p-7 sm:p-9"
     >
       <div>
-        <p className="eyebrow mb-2">Project Brief</p>
         <h2 className="heading-font text-2xl font-bold text-ink sm:text-3xl">
           Tell us about your idea
         </h2>

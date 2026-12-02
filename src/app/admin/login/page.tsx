@@ -17,8 +17,7 @@ export default async function LoginPage() {
           <span className="mx-auto mb-6 flex size-14 items-center justify-center rounded-2xl border border-gold-deep/40 bg-gold/5 text-gold">
             <ShieldCheck className="size-6" />
           </span>
-          <p className="eyebrow">Famous Graphics</p>
-          <h1 className="heading-font mt-3 text-3xl font-bold text-white">Administrator sign in</h1>
+          <h1 className="heading-font text-3xl font-bold text-white">Administrator sign in</h1>
           <p className="mt-3 text-sm text-muted">Manage your portfolio, categories and website settings.</p>
         </div>
 

@@ -20,7 +20,6 @@ export default async function EditProjectPage({ params }: Props) {
   return (
     <>
       <AdminHeader
-        eyebrow="Portfolio / Edit"
         title="Edit project"
         description={`Update “${project.title}”, images, category and visibility.`}
       />

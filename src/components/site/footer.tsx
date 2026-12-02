@@ -46,7 +46,6 @@ export function Footer({
           </div>
 
           <div>
-            <h3 className="eyebrow mb-4">Explore</h3>
             <div className="flex flex-col gap-2.5 text-sm font-medium text-ink">
               <Link href="/" className="transition-colors hover:text-accent-deep">
                 Home
@@ -70,7 +69,6 @@ export function Footer({
           </div>
 
           <div>
-            <h3 className="eyebrow mb-4">Disciplines</h3>
             <div className="flex flex-col gap-2.5 text-sm font-medium text-ink">
               {categories.slice(0, 5).map((category) => (
                 <Link
@@ -85,7 +83,6 @@ export function Footer({
           </div>
 
           <div>
-            <h3 className="eyebrow mb-4">Get in touch</h3>
             <div className="flex flex-col gap-3 text-sm font-medium text-ink">
               {whatsapp && (
                 <a

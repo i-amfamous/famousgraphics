@@ -9,7 +9,6 @@ export default async function AdminCategoriesPage() {
   return (
     <>
       <AdminHeader
-        eyebrow="Organization"
         title="Manage categories"
         description="Create, rename and remove the groups used to organize your portfolio."
       />

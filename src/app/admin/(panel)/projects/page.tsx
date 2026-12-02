@@ -16,7 +16,6 @@ export default async function AdminProjectsPage() {
   return (
     <>
       <AdminHeader
-        eyebrow="Portfolio"
         title="Manage projects"
         description="Search, edit, feature, publish or remove your design projects."
         actions={

@@ -39,10 +39,6 @@ export default async function CategoryPage({ params }: Props) {
         All categories
       </Link>
       <div className="mb-12 max-w-3xl">
-        <p className="eyebrow mb-3 flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent" />
-          Category
-        </p>
         <h1 className="studio-display text-[clamp(2.5rem,6vw,4.8rem)] text-ink uppercase">
           <MaskedReveal>{category.name}</MaskedReveal>
         </h1>

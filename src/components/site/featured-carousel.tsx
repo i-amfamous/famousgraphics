@@ -44,7 +44,6 @@ export function FeaturedCarousel({
     <section className="section-pad border-b border-line bg-surface">
       <div className="container-shell">
         <SectionHeading
-          eyebrow="Selected"
           title="Featured Designs"
           description="A closer look at the work we are most proud of, selected by the studio."
           href="/portfolio"

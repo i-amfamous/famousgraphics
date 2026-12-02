@@ -9,7 +9,6 @@ export default async function AdminSettingsPage() {
   return (
     <>
       <AdminHeader
-        eyebrow="Configuration"
         title="Website settings"
         description="Control brand identity, homepage copy and contact details, no code required."
       />

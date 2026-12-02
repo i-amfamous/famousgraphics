@@ -40,10 +40,6 @@ export default async function ContactPage({ searchParams }: Props) {
   return (
     <div className="container-shell py-10 sm:py-16 md:py-20">
       <div className="mb-12 max-w-3xl sm:mb-14">
-        <p className="eyebrow mb-3 flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent" />
-          Get In Touch
-        </p>
         <h1 className="studio-display text-[clamp(2.4rem,5.5vw,4.5rem)] text-ink uppercase">
           <MaskedReveal>Let&apos;s talk about</MaskedReveal>
           <MaskedReveal delay={0.08}>

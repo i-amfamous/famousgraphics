@@ -48,10 +48,6 @@ export default async function PortfolioPage({ searchParams }: Props) {
   return (
     <div className="container-shell py-10 sm:py-16 md:py-20">
       <div className="mb-12 max-w-3xl">
-        <p className="eyebrow mb-3 flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent" />
-          Design Archive
-        </p>
         <h1 className="studio-display text-[clamp(2.5rem,6vw,4.8rem)] text-ink uppercase">
           <MaskedReveal>Work that earns</MaskedReveal>
           <MaskedReveal delay={0.08}>
@@ -71,7 +67,6 @@ export default async function PortfolioPage({ searchParams }: Props) {
           <Reveal>
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
-                <p className="eyebrow mb-2">Spotlight</p>
                 <h2 className="heading-font text-2xl font-bold text-ink sm:text-3xl">
                   A closer look at our featured work
                 </h2>

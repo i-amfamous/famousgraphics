@@ -4,12 +4,10 @@ import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function AdminHeader({
-  eyebrow,
   title,
   description,
   actions,
 }: {
-  eyebrow: string;
   title: string;
   description?: string;
   actions?: React.ReactNode;
@@ -17,7 +15,6 @@ export function AdminHeader({
   return (
     <div className="admin-page-heading mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="eyebrow mb-3">{eyebrow}</p>
         <h1 className="heading-font text-2xl font-bold text-white sm:text-3xl">{title}</h1>
         {description && <p className="mt-2 text-sm text-muted">{description}</p>}
       </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Eye, MessageCircle, Tag } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Eye, MessageCircle } from "lucide-react";
 
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/site/motion-primitives";
 import { ProjectCard } from "@/components/site/project-card";
@@ -87,10 +87,6 @@ export default async function ProjectPage({ params }: Props) {
 
             {tags.length > 0 && (
               <div className="mt-8">
-                <p className="eyebrow mb-3 flex items-center gap-2">
-                  <Tag className="size-3.5 text-accent" />
-                  Tags
-                </p>
                 <div className="flex flex-wrap gap-2">
                   {tags.map((tag) => (
                     <Link
@@ -136,7 +132,6 @@ export default async function ProjectPage({ params }: Props) {
             <Reveal>
               <div className="mb-10 flex items-end justify-between gap-6">
                 <div>
-                  <p className="eyebrow mb-2">Keep Exploring</p>
                   <h2 className="heading-font text-2xl font-bold text-ink sm:text-3xl">
                     Related projects
                   </h2>

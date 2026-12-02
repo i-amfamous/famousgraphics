@@ -22,10 +22,6 @@ export default async function CategoriesPage() {
   return (
     <div className="container-shell py-10 sm:py-16 md:py-20">
       <div className="mb-14 max-w-3xl">
-        <p className="eyebrow mb-3 flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent" />
-          Disciplines
-        </p>
         <h1 className="studio-display text-[clamp(2.5rem,6vw,4.8rem)] text-ink uppercase">
           <MaskedReveal>Every format.</MaskedReveal>
           <MaskedReveal delay={0.08}>

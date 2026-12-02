@@ -40,10 +40,6 @@ export default async function AboutPage() {
       <div className="container-shell py-10 sm:py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.85fr] lg:items-start lg:gap-14">
           <div>
-            <p className="eyebrow mb-3 flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-accent" />
-              Studio Philosophy
-            </p>
             <h1 className="studio-display text-[clamp(2.4rem,5.5vw,4.5rem)] text-ink uppercase">
               <MaskedReveal>Built for brands</MaskedReveal>
               <MaskedReveal delay={0.08}>
@@ -111,7 +107,6 @@ export default async function AboutPage() {
 
         <section className="mt-20 border-t border-line pt-14 sm:mt-24 sm:pt-16">
           <Reveal>
-            <p className="eyebrow mb-3">Full-Spectrum Craft</p>
             <h2 className="heading-font max-w-2xl text-3xl font-bold text-ink sm:text-4xl">
               One studio, every visual touchpoint.
             </h2>

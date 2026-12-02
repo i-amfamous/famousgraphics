@@ -120,15 +120,6 @@ body {
   padding-block: clamp(4.25rem, 8vw, 7.5rem);
 }
 
-@utility eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
 @utility heading-font {
   font-family: var(--font-display);
   letter-spacing: -0.035em;

@@ -9,7 +9,6 @@ export default async function NewProjectPage() {
   return (
     <>
       <AdminHeader
-        eyebrow="Portfolio / New"
         title="Upload a new design"
         description="Add the details and images for a new project. Drag images to reorder them."
       />

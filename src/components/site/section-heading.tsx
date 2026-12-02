@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
-  eyebrow?: string;
   title: string;
   description?: string;
   href?: string;
@@ -13,7 +12,6 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   href,
@@ -28,12 +26,6 @@ export function SectionHeading({
       )}
     >
       <div className="max-w-3xl">
-        {eyebrow && (
-          <p className="eyebrow mb-3 flex items-center gap-2">
-            <span className="inline-block size-1.5 rounded-full bg-accent" />
-            {eyebrow}
-          </p>
-        )}
         <h2 className="studio-display text-[clamp(2.25rem,5.5vw,4.5rem)] text-ink uppercase">
           {title}
         </h2>

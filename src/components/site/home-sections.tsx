@@ -79,7 +79,6 @@ export function ProjectsSection({ projects }: { projects: ProjectCardData[] }) {
       <div className="container-shell">
         <Reveal>
           <SectionHeading
-            eyebrow="Selected Work"
             title="Projects"
             description="Curated branding, campaign graphics, and editorial print crafted with sharp intent."
             href="/portfolio"
@@ -126,7 +125,6 @@ export function IntroSection({
       <div className="container-shell">
         <Reveal>
           <SectionHeading
-            eyebrow="The Studio"
             title="About us"
             href="/about"
             linkLabel="More about us"
@@ -179,7 +177,6 @@ export function IntroSection({
               </div>
 
               <div className="mt-10">
-                <p className="eyebrow mb-4">Core Disciplines</p>
                 <div className="grid gap-x-8 sm:grid-cols-2">
                   {categories.slice(0, 8).map((category) => (
                     <Link
@@ -243,7 +240,6 @@ export function ServicesSection({ settings }: { settings: SiteSettingsExt }) {
       <div className="container-shell">
         <Reveal>
           <SectionHeading
-            eyebrow="Capabilities"
             title="Services"
             description="Focused design disciplines tailored to elevate how your audience sees your brand."
             href="/contact"
@@ -333,7 +329,6 @@ export function ProcessSection() {
       <div className="container-shell">
         <Reveal>
           <SectionHeading
-            eyebrow="How It Works"
             title="Process"
             description="A transparent, collaborative workflow built to move from initial brief to launch-ready visuals without friction."
           />
@@ -371,7 +366,7 @@ export function TestimonialSection() {
     <section className="section-pad">
       <div className="container-shell">
         <Reveal>
-          <SectionHeading eyebrow="Client Words" title="Testimonials" />
+          <SectionHeading title="Testimonials" />
         </Reveal>
         <Reveal delay={0.1}>
           <TestimonialCarousel />
@@ -410,7 +405,6 @@ export function FaqSection() {
       <div className="container-shell">
         <Reveal>
           <SectionHeading
-            eyebrow="Common Questions"
             title="FAQ"
             description="Everything you need to know about timelines, revisions, and studio policies."
           />
@@ -443,7 +437,6 @@ export function ContactCTA({ settings }: { settings: SiteSettingsExt }) {
       <div className="container-shell">
         <Reveal>
           <SectionHeading
-            eyebrow="Start a Conversation"
             title="Let's Work Together"
             description="Have a project in mind? Drop a message and get a tailored quote and timeline within 24 hours."
           />
@@ -527,7 +520,6 @@ export function ContactCTA({ settings }: { settings: SiteSettingsExt }) {
           <Reveal delay={0.1}>
             <div className="card-surface flex h-full flex-col justify-between p-7 sm:p-9">
               <div>
-                <p className="eyebrow">Connect &amp; Follow</p>
                 <h3 className="heading-font mt-3 text-2xl font-bold text-ink">
                   Ready to craft something standout?
                 </h3>
